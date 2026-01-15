@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle, #120016, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor {
+    position: relative;
+}
+
+.corazon {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background: crimson;
+    transform: rotate(-45deg);
+    animation: latido 1.2s infinite;
+    box-shadow: 0 0 30px rgba(220, 20, 60, 0.8);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: crimson;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+
+.corazon::before {
+    top: -110px;
+    left: 0;
+}
+
+.corazon::after {
+    left: 110px;
+    top: 0;
+}
+
+.texto {
+    position: absolute;
+    z-index: 10; /* 🔥 esto hace que el texto esté encima */
+    transform: rotate(45deg);
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(255,255,255,0.9);
+    pointer-events: none;
+}
+
+/* Animación */
+@keyframes latido {
+    0%   { transform: rotate(-45deg) scale(1); }
+    25%  { transform: rotate(-45deg) scale(1.1); }
+    50%  { transform: rotate(-45deg) scale(1); }
+    75%  { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
